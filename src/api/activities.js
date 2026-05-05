@@ -35,3 +35,23 @@ export async function createActivity(token, activity) {
     throw Error(result.message);
   }
 }
+
+export async function deleteActivity(token, activityId) {
+  if (!token) {
+    throw Error(
+      "You must be the same user who created this activity to perform this action",
+    );
+  }
+
+  const response = await fetch(API + "/activities/" + activityId, {
+    method: "DELETE",
+    headers: {
+      Authorization: "Bearer " + token,
+    },
+  });
+
+  if (!response.ok) {
+    const result = await response.json();
+    throw Error(result.message);
+  }
+}
